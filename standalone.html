@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dentist EBITDA Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Dark/Gold Theme */
+            --primary-color: #c5a059;
+            /* Gold/Champagne */
+            --primary-hover: #d6b16a;
+            --bg-color: #0f1218;
+            /* Very Dark Navy/Black */
+            --card-bg: #1a1f2b;
+            /* Dark Navy */
+            --text-main: #f3f4f6;
+            /* Off-white */
+            --text-muted: #9ca3af;
+            /* Gray 400 */
+            --border-color: #374151;
+            /* Gray 700 */
+            --input-bg: #111827;
+            /* Darker input bg */
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+
+            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            /* Subtle gold border */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .calculator-body {
+            display: flex;
+            gap: 24px;
+        }
+
+        .acronym-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 8px;
+        }
+
+        .letter-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .letter {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(197, 160, 89, 0.1);
+            /* Low opacity gold */
+            border-radius: 50%;
+            border: 1px solid var(--primary-color);
+            margin-bottom: 8px;
+            z-index: 1;
+        }
+
+        .connector {
+            width: 1px;
+            flex-grow: 1;
+            background-color: var(--border-color);
+            min-height: 20px;
+            margin-bottom: 8px;
+        }
+
+        .inputs-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 12px;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-family: var(--font-heading);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 12px 12px 32px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px var(--primary-color);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #4b5563;
+        }
+
+        .separator-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            height: 40px;
+            opacity: 0.8;
+        }
+
+        .result-section {
+            margin-top: 32px;
+            background: linear-gradient(135deg, var(--primary-color), #a3823b);
+            color: #0f1218;
+            /* Dark text on gold bg */
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-section h2 {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: var(--font-body);
+        }
+
+        .result-value {
+            font-family: var(--font-heading);
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .calculator-body {
+                gap: 16px;
+            }
+
+            .letter {
+                width: 32px;
+                height: 32px;
+                font-size: 18px;
+            }
+
+            .calculator-container {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div class="calculator-container">
+            <header>
+                <h1>EBITDA Calculator</h1>
+                <p>For Dental Practices</p>
+            </header>
+
+            <div class="calculator-body">
+                <div class="acronym-column">
+                    <div class="letter-row">
+                        <div class="letter">E</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="letter-row">
+                        <div class="letter">B</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="letter-row">
+                        <div class="letter">I</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="letter-row">
+                        <div class="letter">T</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="letter-row">
+                        <div class="letter">D</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="letter-row">
+                        <div class="letter">A</div>
+                    </div>
+                </div>
+
+                <div class="inputs-column">
+                    <div class="input-group">
+                        <label for="earnings">Earnings (Net Profit)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">£</span>
+                            <input type="number" id="earnings" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="separator-text">Before</div>
+
+                    <div class="input-group">
+                        <label for="interest">Interest</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">£</span>
+                            <input type="number" id="interest" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="taxes">Tax Payable</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">£</span>
+                            <input type="number" id="taxes" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="depreciation">Depreciation</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">£</span>
+                            <input type="number" id="depreciation" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="amortization">Amortisation</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">£</span>
+                            <input type="number" id="amortization" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2>Your EBITDA</h2>
+                <div class="result-value" id="total-ebitda">£0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = {
+                earnings: document.getElementById('earnings'),
+                interest: document.getElementById('interest'),
+                taxes: document.getElementById('taxes'),
+                depreciation: document.getElementById('depreciation'),
+                amortization: document.getElementById('amortization'),
+            };
+
+            const totalDisplay = document.getElementById('total-ebitda');
+
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('en-GB', {
+                    style: 'currency',
+                    currency: 'GBP',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                }).format(value);
+            }
+
+            function calculateEBITDA() {
+                let total = 0;
+
+                // Get values, default to 0 if empty or invalid
+                const earnings = parseFloat(inputs.earnings.value) || 0;
+                const interest = parseFloat(inputs.interest.value) || 0;
+                const taxes = parseFloat(inputs.taxes.value) || 0;
+                const depreciation = parseFloat(inputs.depreciation.value) || 0;
+                const amortization = parseFloat(inputs.amortization.value) || 0;
+
+                // EBITDA = Net Income + Interest + Taxes + Depreciation + Amortization
+                total = earnings + interest + taxes + depreciation + amortization;
+
+                totalDisplay.textContent = formatCurrency(total);
+            }
+
+            // Add event listeners to all inputs
+            Object.values(inputs).forEach(input => {
+                input.addEventListener('input', calculateEBITDA);
+            });
+        });
+    </script>
+</body>
+
+</html>

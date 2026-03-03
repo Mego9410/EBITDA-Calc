@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dentist EBITDA Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <div class="calculator-container">
+      <header>
+        <h1>EBITDA Calculator</h1>
+        <p>For Dental Practices</p>
+      </header>
+
+      <div class="calculator-body">
+        <div class="acronym-column">
+          <div class="letter-row">
+            <div class="letter">E</div>
+            <div class="connector"></div>
+          </div>
+          <div class="letter-row">
+            <div class="letter">B</div>
+            <div class="connector"></div>
+          </div>
+          <div class="letter-row">
+            <div class="letter">I</div>
+            <div class="connector"></div>
+          </div>
+          <div class="letter-row">
+            <div class="letter">T</div>
+            <div class="connector"></div>
+          </div>
+          <div class="letter-row">
+            <div class="letter">D</div>
+            <div class="connector"></div>
+          </div>
+          <div class="letter-row">
+            <div class="letter">A</div>
+          </div>
+        </div>
+
+        <div class="inputs-column">
+          <div class="input-group">
+            <label for="earnings">Earnings (Net Income)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="earnings" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="separator-text">Before</div>
+
+          <div class="input-group">
+            <label for="interest">Interest</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="interest" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="taxes">Tax Payable</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="taxes" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="depreciation">Depreciation</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="depreciation" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="amortization">Amortisation</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="amortization" placeholder="0.00">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h2>Total EBITDA</h2>
+        <div class="result-value" id="total-ebitda">$0.00</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
